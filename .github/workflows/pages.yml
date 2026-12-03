@@ -34,6 +34,10 @@ jobs:
         with:
           path: dist
 
+      # Give GitHub's artifact API a moment to index the completed upload.
+      - name: Wait for artifact indexing
+        run: sleep 10
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
